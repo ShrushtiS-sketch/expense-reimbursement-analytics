@@ -1,0 +1,83 @@
+check,violations,status
+Manifest configuration,0,PASS
+CSV file inventory,0,PASS
+departments: row count,0,PASS
+departments: primary key,0,PASS
+departments: required values,0,PASS
+employees: row count,0,PASS
+employees: primary key,0,PASS
+employees: required values,0,PASS
+categories: row count,0,PASS
+categories: primary key,0,PASS
+categories: required values,0,PASS
+vendors: row count,0,PASS
+vendors: primary key,0,PASS
+vendors: required values,0,PASS
+dates: row count,0,PASS
+dates: primary key,0,PASS
+dates: required values,0,PASS
+budgets: row count,0,PASS
+budgets: primary key,0,PASS
+budgets: required values,0,PASS
+Employee department FK,0,PASS
+Employee manager FK,0,PASS
+Manager assignment,0,PASS
+Reports assigned to actual managers,0,PASS
+Employee hire dates,0,PASS
+Vendor category FK,0,PASS
+Category policy limits,0,PASS
+Budget department FK,0,PASS
+Budget periods,0,PASS
+Budget amounts,0,PASS
+Calendar coverage,0,PASS
+Calendar year/month/quarter,0,PASS
+Calendar weekend flag,0,PASS
+Claim batch size,0,PASS
+Claim ID sequence / global uniqueness,0,PASS
+Claim primary key,0,PASS
+Claim required fields,0,PASS
+Claim employee FK,0,PASS
+Claim category FK,0,PASS
+Claim vendor FK (nullable),0,PASS
+Vendor category consistency,0,PASS
+Expense and submission dates,0,PASS
+Expenses before employee hire,0,PASS
+Claim positive amount,0,PASS
+Original positive amount,0,PASS
+Exchange rate positive,0,PASS
+Fictional FX rate mapping,0,PASS
+INR currency conversion,0,PASS
+Recalculate over_limit,0,PASS
+Recalculate late_submission,0,PASS
+Recalculate missing_required_receipt,0,PASS
+Recalculate policy_violation,0,PASS
+Claim status domain,0,PASS
+Decision date rules,0,PASS
+Rejection reason rules,0,PASS
+Reimbursement primary key,0,PASS
+Reimbursement claim uniqueness,0,PASS
+Reimbursement one-to-one ID,0,PASS
+Approved claim missing reimbursement,0,PASS
+Only approved claims reimbursed,0,PASS
+Reimbursement approval date,0,PASS
+Approved amount constraints,0,PASS
+Reimbursement status domain,0,PASS
+Paid date and amount,0,PASS
+Awaiting payment nulls,0,PASS
+Anomaly label count per batch,0,PASS
+Anomaly label IDs unique,0,PASS
+Anomaly label source and target references,0,PASS
+Anomaly pattern domain,0,PASS
+Manifest reconciliation: claims,0,PASS
+Manifest reconciliation: reimbursements,0,PASS
+Manifest reconciliation: approved,0,PASS
+Manifest reconciliation: rejected,0,PASS
+Manifest reconciliation: pending,0,PASS
+Manifest reconciliation: paid,0,PASS
+Manifest reconciliation: awaiting_payment,0,PASS
+Manifest reconciliation: policy_violations,0,PASS
+Manifest reconciliation: injected_patterns,0,PASS
+Total claim reconciliation,0,PASS
+Approved vs reimbursement count,0,PASS
+Total anomaly label reconciliation,0,PASS
+Paid + awaiting reconciliation,0,PASS

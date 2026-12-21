@@ -1,0 +1,36 @@
+{
+  "result": "PASS",
+  "checks": 82,
+  "passed": 82,
+  "failed": 0,
+  "metrics": {
+    "departments": 10,
+    "employees": 30000,
+    "categories": 9,
+    "vendors": 2000,
+    "dates": 1186,
+    "budgets": 360,
+    "claims": 500000,
+    "reimbursements": 467093,
+    "anomaly_labels": 2500,
+    "missing_vendor": 5009,
+    "missing_receipt": 14879,
+    "policy_violations": 23734,
+    "within_batch_duplicate_candidates": 2514
+  },
+  "claim_status": {
+    "Approved": 467093,
+    "Rejected": 31883,
+    "Pending": 1024
+  },
+  "reimbursement_status": {
+    "Paid": 466702,
+    "Awaiting Payment": 391
+  },
+  "anomaly_patterns": {
+    "Exact duplicate": 1257,
+    "Near duplicate": 464,
+    "Cross-employee duplicate": 383,
+    "Split expense": 396
+  }
+}
