@@ -1,0 +1,4 @@
+,claim_amount,submission_lag_days,policy_violation
+claim_amount,1.0000,-0.0007,0.1839
+submission_lag_days,-0.0007,1.0000,0.5297
+policy_violation,0.1839,0.5297,1.0000

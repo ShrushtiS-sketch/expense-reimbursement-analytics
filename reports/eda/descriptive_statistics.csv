@@ -1,0 +1,2 @@
+min_inr,max_inr,mean_inr,std_inr_population,q1_inr,median_inr,q3_inr,p95_inr,iqr_upper_inr,above_global_iqr_upper_count
+65.8000,435620.2100,2876.1866,4950.2195,551.5500,1010.5000,3578.0275,11000.8210,8117.7437,49524
