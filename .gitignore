@@ -1,0 +1,33 @@
+# Generated datasets
+data/
+
+# Python virtual environment
+.venv/
+
+# Python cache
+__pycache__/
+*.py[cod]
+
+# Environment variables and credentials
+.env
+.env.*
+
+# Database files
+*.bak
+*.mdf
+*.ldf
+
+# Jupyter notebook checkpoints
+.ipynb_checkpoints/
+
+# Logs and temporary files
+*.log
+*.tmp
+~$*
+
+# System files
+Thumbs.db
+.DS_Store
+
+# Power BI cache
+*.pbix.cache
