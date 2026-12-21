@@ -122,7 +122,7 @@ def masters(out, rng, n_emp):
     d = pd.date_range(START, AS_OF)
     dates = pd.DataFrame({"date": d, "year": d.year, "quarter": d.quarter,
                           "month": d.month, "month_name": d.month_name(),
-                          "day_name": d.day_name(), "is_weekend": (d.dayofweek>=5).astype(int),
+                          "day_name": d.day_name(), "is_weekend": (d.day_of_week>=5).astype(int),
                           "is_holiday": d.strftime("%m-%d").isin(HOLIDAYS["India"]).astype(int)})
     for country, holidays in HOLIDAYS.items():
         key = country.lower().replace(" ","_")
@@ -134,7 +134,7 @@ def masters(out, rng, n_emp):
 def calendar():
     """Daily probabilities: weekday activity, seasonality and annual growth."""
     days = pd.date_range(START, END)
-    w = MONTH_WEIGHT[days.month - 1] * np.where(days.dayofweek >= 5, .32, 1.)
+    w = MONTH_WEIGHT[days.month - 1] * np.where(days.day_of_week >= 5, .32, 1.)
     w *= 1.09 ** (days.year - START.year)
     w *= np.where(days.strftime("%m-%d").isin(HOLIDAYS["India"]), .65, 1.)
     return days.to_numpy(), np.asarray(w / w.sum())
