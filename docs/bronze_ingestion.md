@@ -39,32 +39,23 @@ records must reconcile. This confirms completeness, not every field's
 business meaning. Detailed field-level validation follows in Bronze QA.
 
 
+
 ## Ingestion Performance Results
 
 - Source files: 21
 - Target tables: 9
-- Expected source records: 1,003,158
+- Expected records: 1,003,158
 - Successfully loaded records: 1,003,158
 - Failed table reconciliations: 0
-- Execution duration: [Actual seconds]
-- Ingestion throughput: [Actual rows per second]
+- Execution duration: 265.04 seconds
+- Total duration: 4 minutes 25 seconds
+- Ingestion throughput: 3,784.96 records/second
 - Ingestion status: SUCCESS
 
-## Environment
+## Performance Observations
 
-- Database: ExpenseAnalyticsDB
-- SQL Server: 2025 Express
-- System memory: 8 GB
-- Configured maximum SQL Server memory: 2048 MB
-- Ingestion method: BULK INSERT
-- Internal bulk batch size: 25,000
-- Loading strategy: Sequential file processing
+The employees.csv loading operation accounted for
+approximately 95.3% of total execution time.
 
-## Safeguards
-
-- Source file inventory validation
-- CSV schema and width validation
-- Row count reconciliation
-- Accidental reload prevention
-- Transaction rollback
-- Run-level and file-level audit logging
+Further investigation is required to identify
+the underlying performance bottleneck.
