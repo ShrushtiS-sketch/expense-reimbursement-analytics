@@ -1,14 +1,14 @@
 ## Gold Transformation Results
 
-- Gold dimension tables: 5
-- Gold fact tables: 2
-- Expense fact records: 500,000
-- Budget fact records: 360
-- Total Gold records: 533,566
-- Analytical views: 3
+- Gold load run ID: 1
+- Silver source run ID: 1
+- Dimension tables: 5
+- Fact tables: 2
+- Total committed records: 533,566
 - Validation checks: 64
-- Passed: [Actual count]
-- Failed: [Actual count]
-- Execution duration: [Actual duration]
-- Transformation status: [Actual status]
-- Financial reconciliation: [Actual status]
+- Passed: 64
+- Failed: 0
+- Success rate: 100%
+- Execution duration: 87.618 seconds
+- Transformation status: SUCCESS
+- Financial reconciliation: PASS
