@@ -2,15 +2,15 @@
 
 ## Project Overview
 
-An end-to-end data analytics project designed to simulate an enterprise employee expense and reimbursement management system.
+An end-to-end enterprise data analytics project designed to simulate an employee expense and reimbursement management system.
 
-The project analyzes employee spending, reimbursement performance, departmental budgets, policy compliance, vendor expenditure and suspicious expense patterns.
+The project integrates Python-based data engineering, SQL Server data warehousing, financial analytics, Excel reporting and Power BI visualization to support data-driven financial decision-making.
 
 ## Business Scenario
 
-Northwind Global is a fictional multinational organization operating across multiple departments and locations.
+Northwind Global is a fictional multinational organization operating across multiple departments and geographical locations.
 
-The finance department requires a centralized analytics solution to monitor expenses, identify financial risks and improve reimbursement efficiency.
+The finance department requires a centralized analytics solution to monitor employee expenditure, evaluate reimbursement efficiency, track departmental budgets, identify policy violations and investigate suspicious expense patterns.
 
 ## Dataset Configuration
 
@@ -19,45 +19,96 @@ The finance department requires a centralized analytics solution to monitor expe
 | Dataset version | V2 |
 | Expense claims | 500,000 |
 | Employees | 30,000 |
+| Reimbursements | 467,093 |
 | Vendors | 2,000 |
 | Departments | 10 |
 | Expense categories | 9 |
 | Locations | 8 |
+| Monthly budget records | 360 |
+| Synthetic anomaly labels | 2,500 |
 | Analysis period | January 2023 – December 2025 |
 | Reporting cutoff | March 31, 2026 |
 | Reporting currency | INR |
-| Total database records | 1,003,158 |
+| Source CSV files | 21 |
+| Total source records | 1,003,158 |
 
 All data used in this project is synthetic.
 
 ## Technology Stack
 
-- Python
-- NumPy and Pandas
-- Matplotlib
-- SQL Server
-- SQL Server Management Studio (SSMS)
-- Microsoft Excel
-- Power BI
-- DAX
-- Git and GitHub
+| Technology | Purpose |
+|---|---|
+| Python | Synthetic data generation and validation |
+| NumPy | Numerical processing |
+| Pandas | Data manipulation and exploratory analysis |
+| Matplotlib | Data visualization |
+| SQL Server | Data warehousing and business analytics |
+| SQL Server Management Studio | Database development and administration |
+| Microsoft Excel | Financial reporting |
+| Power BI | Interactive business intelligence dashboards |
+| DAX | Analytical measures and calculations |
+| Git and GitHub | Version control and project documentation |
 
 ## Data Architecture
 
-The project follows the Medallion Architecture:
+The project follows the Medallion Architecture.
 
-- **Bronze:** Raw data ingestion and data quality validation.
-- **Silver:** Data cleaning, standardization and transformation.
-- **Gold:** Dimensional data warehouse, analytical KPIs and business reporting.
+```text
+Synthetic Data Generation
+          |
+          v
+    Python Validation
+          |
+          v
+      CSV Dataset
+          |
+          v
+     BRONZE LAYER
+     Raw Ingestion
+          |
+          v
+    Data Quality Gate
+          |
+          v
+      SILVER LAYER
+ Cleaning and Transformation
+          |
+          v
+    Data Quality Gate
+          |
+          v
+       GOLD LAYER
+  Dimensional Data Warehouse
+          |
+          v
+     Business Analytics
+          |
+    +-----+-----+
+    |           |
+  Excel      Power BI
+ Reporting   Dashboards
+```
+
+### Architecture Layers
+
+| Layer | Responsibility |
+|---|---|
+| Bronze | Raw data ingestion, source preservation and validation |
+| Silver | Data cleaning, standardization, transformation and relational integrity |
+| Gold | Dimensional modeling, analytical KPIs and business reporting |
 
 ## Project Objectives
 
-- Build a scalable synthetic data generation pipeline.
-- Implement automated SQL data ingestion.
-- Perform comprehensive data quality validation.
+- Build a reproducible synthetic data generation pipeline.
+- Implement automated SQL Server data ingestion.
+- Develop comprehensive data quality validation frameworks.
+- Implement Medallion Architecture.
 - Design a dimensional data warehouse.
 - Analyze financial performance and policy compliance.
+- Evaluate reimbursement efficiency.
+- Monitor departmental budget utilization.
 - Identify suspicious expense patterns.
+- Optimize processing for limited hardware resources.
 - Develop interactive Power BI dashboards.
 - Create business-oriented Excel reports.
 
@@ -65,29 +116,44 @@ The project follows the Medallion Architecture:
 
 Developed a reproducible Python-based synthetic data generation pipeline with:
 
-- Fixed random seed.
+- Fixed random seed for reproducibility.
 - Batch-based CSV generation.
-- Realistic expense and reimbursement patterns.
+- Realistic employee expense and reimbursement patterns.
 - Departmental monthly budgets.
 - Multi-currency expense transactions.
-- Policy violation scenarios.
+- Expense policy violation scenarios.
+- Missing-value scenarios.
 - Injected suspicious expense patterns.
-- Dataset manifest for tracking generated files.
+- Dataset manifest for generated file tracking.
+
+The pipeline generates 500,000 expense claims and over one million total source records.
 
 ## Python Data Quality Validation
 
 Implemented automated source data validation using Python.
 
-- Total validation checks: 82
-- Passed: 82
-- Failed: 0
-- Validation status: PASS
+| Metric | Result |
+|---|---:|
+| Total validation checks | 82 |
+| Passed | 82 |
+| Failed | 0 |
+| Success rate | 100% |
+| Validation status | PASS |
 
-Validation covers data completeness, uniqueness, referential integrity, business rules and financial consistency.
+Validation covers:
+
+- Data completeness.
+- Data type validity.
+- Primary key uniqueness.
+- Referential integrity.
+- Date consistency.
+- Business-rule validation.
+- Financial reconciliation.
+- Synthetic anomaly consistency.
 
 ## Exploratory Data Analysis
 
-Performed exploratory data analysis using Python to identify spending patterns, reimbursement delays, budget performance and policy violations.
+Performed exploratory data analysis using Python to identify spending patterns, reimbursement delays, departmental budget performance and policy violations.
 
 ### Key Business Metrics
 
@@ -97,12 +163,31 @@ Performed exploratory data analysis using Python to identify spending patterns, 
 | Approved reimbursement | ₹125.96 crore |
 | Paid reimbursement | ₹125.85 crore |
 | Outstanding reimbursement | ₹10.64 lakh |
+| Total departmental budget | ₹125.20 crore |
 | Approval rate | 93.42% |
 | Policy violation rate | 4.75% |
+| Average approval time | 8.81 days |
 | Average paid turnaround | 19.06 days |
 | Budget utilization | 100.60% |
 | Department-months over budget | 179 |
 | Injected anomaly labels | 2,500 |
+
+### Annual Expense Trends
+
+| Year | Claimed expenditure | Year-over-year growth |
+|---|---:|---:|
+| 2023 | ₹41.86 crore | — |
+| 2024 | ₹47.83 crore | 14.26% |
+| 2025 | ₹54.12 crore | 13.15% |
+
+### Key Business Insights
+
+- Sales is the highest-spending department, accounting for approximately 35.05% of total claimed expenditure.
+- Airfare is the largest expense category, contributing approximately 34.50% of total expenditure.
+- Approved reimbursement amounts exceeded the total allocated budget by approximately ₹75.35 lakh.
+- A total of 391 approved reimbursements remain unpaid as of the reporting cutoff.
+- Approximately 49.72% of department-months exceeded their allocated budgets.
+- Claimed expenditure increased consistently throughout the three-year analysis period.
 
 ## Bronze Layer Ingestion
 
@@ -114,7 +199,7 @@ Implemented an automated SQL Server ingestion pipeline for loading validated CSV
 - Metadata-driven ingestion.
 - Source-to-target row count reconciliation.
 - Persistent ingestion audit logging.
-- Duplicate load prevention.
+- Duplicate-load prevention.
 - SQL exception handling.
 - Transaction management.
 
@@ -145,22 +230,268 @@ The framework validates:
 - Financial control totals.
 - Synthetic anomaly label consistency.
 
-SQL results are reconciled against the previously validated Python exploratory data analysis reports.
+SQL results are reconciled against previously validated Python exploratory data analysis reports.
 
 Validation executions and individual check outcomes are recorded in persistent audit tables.
 
+### Bronze Validation Results
+
+| Metric | Result |
+|---|---:|
+| Total validation checks | 101 |
+| Passed | 101 |
+| Failed | 0 |
+| Success rate | 100% |
+| Execution duration | 241.756 seconds |
+| Financial reconciliation | PASS |
+| Validation status | PASS |
+
+## Silver Layer Transformation
+
+Implemented an automated Bronze-to-Silver transformation pipeline in SQL Server.
+
+The Silver layer preserves all 1,003,158 source records across nine structured relational tables.
+
+### Key Features
+
+- Explicit SQL data type conversion.
+- Text normalization and whitespace removal.
+- NULL handling and missing-value preservation.
+- Primary and foreign key constraints.
+- Composite primary keys.
+- Business-rule check constraints.
+- Unique constraints.
+- Derived analytical columns.
+- Transaction-based data transformation.
+- Duplicate-load prevention.
+- Persistent audit logging.
+- Automated post-transformation validation.
+- Financial reconciliation with Python EDA.
+
+### Silver Table Configuration
+
+| Table | Records |
+|---|---:|
+| departments | 10 |
+| categories | 9 |
+| employees | 30,000 |
+| vendors | 2,000 |
+| dates | 1,186 |
+| budgets | 360 |
+| claims | 500,000 |
+| reimbursements | 467,093 |
+| anomaly_labels | 2,500 |
+| Total | 1,003,158 |
+
+### Silver Database Design
+
+| Component | Count |
+|---|---:|
+| Primary keys | 9 |
+| Foreign keys | 12 |
+| Check constraints | 16 |
+| Additional unique constraints | 1 |
+| Computed columns | 6 |
+| Analytical views | 1 |
+
+### Derived Analytical Columns
+
+- Expense month.
+- Submission lag days.
+- Approval days.
+- Payment lag days.
+- Outstanding amount.
+- Budget month.
+
+### Silver Transformation Results
+
+| Metric | Result |
+|---|---:|
+| Total committed records | 1,003,158 |
+| Validation checks | 79 |
+| Passed | 79 |
+| Failed | 0 |
+| Success rate | 100% |
+| Execution duration | 92.314 seconds |
+| Financial reconciliation | PASS |
+| Transformation status | SUCCESS |
+
+## Gold Layer Dimensional Warehouse
+
+Designed a dimensional data warehouse using a fact constellation model with shared dimensions.
+
+The Gold layer provides an analytical foundation for SQL business analytics, Excel reporting and Power BI dashboards.
+
+### Dimensional Model
+
+```text
+dim_employee ----+
+                 |
+dim_category ----+
+                 |
+dim_vendor ------+---- fact_expense
+                 |           |
+dim_department --+           |
+       |                     |
+       |                     |
+       +---- fact_budget     |
+                 |           |
+dim_date --------+-----------+
+```
+
+### Dimension Tables
+
+| Table | Expected records |
+|---|---:|
+| dim_department | 10 |
+| dim_category | 9 |
+| dim_employee | 30,000 |
+| dim_vendor | 2,001 |
+| dim_date | 1,186 |
+
+The vendor dimension includes an unknown member to preserve claims with missing vendor information.
+
+### Fact Tables
+
+| Fact table | Grain | Expected records |
+|---|---|---:|
+| fact_expense | One row per expense claim | 500,000 |
+| fact_budget | One row per department per month | 360 |
+
+### Gold Warehouse Configuration
+
+| Component | Expected result |
+|---|---:|
+| Dimension tables | 5 |
+| Fact tables | 2 |
+| Total Gold tables | 7 |
+| Primary keys | 7 |
+| Foreign keys | 7 |
+| Total Gold records | 533,566 |
+| Analytical views | 3 |
+| Automated validation checks | 64 |
+
+### Key Features
+
+- Star-schema-based dimensional modeling.
+- Integer surrogate keys.
+- Natural key preservation.
+- Conformed date and department dimensions.
+- Explicit fact-table grain.
+- Unknown vendor dimension member.
+- Claim-level expense and reimbursement modeling.
+- Department-month budget modeling.
+- Yearly batch-based fact loading.
+- Automated Silver-to-Gold transformation.
+- Transaction management and rollback.
+- Duplicate-load prevention.
+- Persistent transformation audit logging.
+- Automated financial reconciliation.
+
+### Analytical Reporting Views
+
+| View | Purpose |
+|---|---|
+| gold.vw_kpi_summary | Enterprise-wide financial and operational KPIs |
+| gold.vw_monthly_expense | Monthly expense and reimbursement trends |
+| gold.vw_department_month_budget | Departmental budget utilization and variance analysis |
+
+Gold validation results will be recorded after successful local execution.
+
+## Financial Reconciliation
+
+The project reconciles financial values across Python, Bronze and Silver, with corresponding Gold validation controls.
+
+| Financial metric | Validated amount (INR) |
+|---|---:|
+| Total claimed expense | 1,438,093,279.91 |
+| Total approved reimbursement | 1,259,573,008.32 |
+| Total paid reimbursement | 1,258,508,635.20 |
+| Outstanding reimbursement | 1,064,373.12 |
+| Total budget | 1,252,038,018.44 |
+
+The following financial reconciliation equation is enforced:
+
+```text
+Approved Amount = Paid Amount + Outstanding Amount
+```
+
+Expected reconciliation difference:
+
+```text
+0.00 INR
+```
+
+## Expense Policy and Anomaly Analysis
+
+The dataset incorporates realistic policy violation and suspicious expense scenarios.
+
+### Policy Compliance
+
+| Metric | Count |
+|---|---:|
+| Policy violations | 23,734 |
+| Missing vendor references | 5,009 |
+| Missing receipt references | 14,879 |
+
+### Synthetic Anomaly Patterns
+
+| Pattern | Count |
+|---|---:|
+| Exact duplicate | 1,257 |
+| Near duplicate | 464 |
+| Cross-employee duplicate | 383 |
+| Split expense | 396 |
+| Total | 2,500 |
+
+Synthetic anomaly labels are retained for analytical evaluation and investigation rather than automatically removing suspicious transactions.
+
 ## Performance Optimization
 
-The project is designed for an 8 GB RAM laptop using memory-conscious processing techniques.
+The project is designed to operate on an 8 GB RAM laptop using memory-conscious processing techniques.
 
-- Batch-based Python data generation.
-- Efficient data types.
-- SQL Server memory configuration.
+### Python Optimization
+
+- Batch-based synthetic data generation.
+- Efficient numerical data types.
+- Memory-conscious data processing.
+- Controlled dataset size.
+
+### SQL Server Optimization
+
+- Configured SQL Server memory limits.
 - Query-level parallelism optimization.
 - Typed temporary tables.
 - Temporary indexing.
 - Sequential validation stages.
+- Explicit column projections.
+- Integer surrogate keys.
+- Clustered primary keys.
+- Minimal necessary indexes.
+- Non-persisted computed columns.
+- Yearly batch-based Gold fact loading.
+- Lightweight analytical views.
 - Minimal result-set processing.
+
+### Execution Benchmarks
+
+| Operation | Records | Execution duration | Status |
+|---|---:|---:|---|
+| Bronze ingestion | 1,003,158 | 265.040 seconds | SUCCESS |
+| Bronze validation | 1,003,158 | 241.756 seconds | PASS |
+| Silver transformation | 1,003,158 | 92.314 seconds | SUCCESS |
+| Gold transformation | 533,566 expected | Pending | Pending verification |
+
+### Automated Validation Summary
+
+| Validation stage | Checks | Passed | Failed |
+|---|---:|---:|---:|
+| Python source validation | 82 | 82 | 0 |
+| Bronze SQL validation | 101 | 101 | 0 |
+| Silver SQL validation | 79 | 79 | 0 |
+| Gold SQL validation | 64 planned | Pending | Pending |
+
+A total of 262 automated validation checks have been successfully executed across the completed stages.
 
 ## Business Questions
 
@@ -176,6 +507,40 @@ The project is designed for an 8 GB RAM laptop using memory-conscious processing
 10. Which transactions exhibit suspicious duplicate patterns?
 11. Which vendors receive the highest expenditure?
 12. How do spending and reimbursement patterns change over time?
+13. Which departments experience the highest reimbursement delays?
+14. How does approved expenditure compare with planned budgets?
+15. Which business areas require further financial investigation?
+
+## Project Structure
+
+```text
+ExpenseProject/
+|
+|-- data/
+|   `-- final/
+|
+|-- python/
+|
+|-- sql/
+|   |-- audit/
+|   |-- silver/
+|   |-- gold/
+|   `-- validation/
+|
+|-- reports/
+|   `-- eda/
+|
+|-- docs/
+|   |-- bronze_data_quality.md
+|   |-- silver_layer.md
+|   `-- gold_layer.md
+|
+|-- .gitignore
+|-- requirements.txt
+`-- README.md
+```
+
+Generated datasets and the local Python virtual environment are excluded from version control.
 
 ## Project Status
 
@@ -189,11 +554,24 @@ The project is designed for an 8 GB RAM laptop using memory-conscious processing
 | SQL database creation | Completed |
 | Bronze layer ingestion | Completed |
 | Bronze data quality validation | Completed |
-| Silver layer transformation | Upcoming |
-| Gold layer dimensional modeling | Upcoming |
-| SQL business analytics | Upcoming |
+| Silver layer transformation | Completed |
+| Gold layer dimensional modeling | Pending execution verification |
+| Advanced SQL business analytics | Upcoming |
 | Excel reporting | Upcoming |
+| Power BI data modeling | Upcoming |
+| DAX measure development | Upcoming |
 | Power BI dashboard | Upcoming |
+| Final business recommendations | Upcoming |
+
+## Future Enhancements
+
+- Incremental data ingestion and transformation.
+- Slowly changing dimensions and historical attribute tracking.
+- Automated pipeline scheduling.
+- Advanced SQL query performance optimization.
+- Independent suspicious transaction detection.
+- Power BI drill-through and detailed financial analysis.
+- Automated business reporting.
 
 ## Author
 
@@ -201,4 +579,6 @@ Shrushti Surwade
 
 ## Disclaimer
 
-This project uses entirely synthetic data for educational and portfolio purposes. Suspicious expense patterns represent analytical investigation candidates and do not constitute evidence of fraud.
+This project uses entirely synthetic data for educational, analytical and portfolio purposes.
+
+Northwind Global is a fictional organization. Business findings represent simulated scenarios, and suspicious expense patterns are analytical investigation candidates rather than evidence of fraud.
