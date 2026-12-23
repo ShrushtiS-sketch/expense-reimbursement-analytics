@@ -526,6 +526,51 @@ and SQL Server financial control totals. Final validation is pending confirmatio
 ### Semantic Model
 
 ![Power BI Semantic Model](powerbi/screenshots/semantic_model.png)
+## Advanced DAX Analytics
+
+Implemented advanced analytical calculations
+using the validated Power BI semantic model.
+
+### DAX Techniques
+
+- Row context and filter context.
+- Context transition.
+- Advanced filter manipulation.
+- Iterator functions.
+- Dynamic rankings.
+- Percentage contribution.
+- Conditional measures.
+
+### Time Intelligence
+
+- MTD, QTD and YTD expenditure.
+- Month-over-month and year-over-year growth.
+- Running totals.
+- Rolling averages.
+
+### Business Analytics
+
+- Department and category rankings.
+- Pareto analysis.
+- Vendor expenditure concentration.
+- Departmental budget performance.
+- Reimbursement SLA compliance.
+- Outstanding reimbursement aging.
+- Expense policy compliance.
+
+### Risk Screening
+
+Independent receipt-based screening rules
+are executed in SQL Server and analyzed
+through Power BI DAX measures.
+
+### Validation and Performance
+
+Analytical calculations are reconciled
+against validated Python and SQL results.
+
+The model uses memory-conscious DirectQuery
+configuration and performance benchmarking.
 
 ## Financial Reconciliation
 

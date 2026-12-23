@@ -1,0 +1,205 @@
+EVALUATE
+
+VAR Checks =
+    UNION(
+
+        ROW(
+            "Check", "Average claim amount",
+            "Expected", 2876.19,
+            "Actual", ROUND([Average Claim Amount], 2)
+        ),
+
+        ROW(
+            "Check", "Rejection rate %",
+            "Expected", 6.38,
+            "Actual", ROUND([Rejection Rate] * 100, 2)
+        ),
+
+        ROW(
+            "Check", "2023 claimed expenditure",
+            "Expected", 418613864.37,
+            "Actual",
+                CALCULATE(
+                    [Total Claimed],
+                    DimDate[year] = 2023
+                )
+        ),
+
+        ROW(
+            "Check", "2024 claimed expenditure",
+            "Expected", 478296498.37,
+            "Actual",
+                CALCULATE(
+                    [Total Claimed],
+                    DimDate[year] = 2024
+                )
+        ),
+
+        ROW(
+            "Check", "2025 claimed expenditure",
+            "Expected", 541182917.17,
+            "Actual",
+                CALCULATE(
+                    [Total Claimed],
+                    DimDate[year] = 2025
+                )
+        ),
+
+        ROW(
+            "Check", "2024 YoY growth %",
+            "Expected", 14.26,
+            "Actual",
+                ROUND(
+                    CALCULATE(
+                        [YoY Growth],
+                        DimDate[year] = 2024
+                    ) * 100,
+                    2
+                )
+        ),
+
+        ROW(
+            "Check", "2025 YoY growth %",
+            "Expected", 13.15,
+            "Actual",
+                ROUND(
+                    CALCULATE(
+                        [YoY Growth],
+                        DimDate[year] = 2025
+                    ) * 100,
+                    2
+                )
+        ),
+
+        ROW(
+            "Check", "2025 year-end YTD",
+            "Expected", 541182917.17,
+            "Actual",
+                CALCULATE(
+                    [YTD Claimed Expense],
+                    DimDate[year] = 2025,
+                    DimDate[month] = 12
+                )
+        ),
+
+        ROW(
+            "Check", "Average monthly expenditure",
+            "Expected", 39947035.55,
+            "Actual",
+                ROUND(
+                    CALCULATE(
+                        [Average Monthly Expense],
+                        DimDate[year] IN {2023, 2024, 2025}
+                    ),
+                    2
+                )
+        ),
+
+        ROW(
+            "Check", "Sales claimed expenditure",
+            "Expected", 504098398.09,
+            "Actual",
+                CALCULATE(
+                    [Total Claimed],
+                    DimDepartment[department_name] = "Sales"
+                )
+        ),
+
+        ROW(
+            "Check", "Airfare claimed expenditure",
+            "Expected", 496163885.70,
+            "Actual",
+                CALCULATE(
+                    [Total Claimed],
+                    DimCategory[category_name] = "Airfare"
+                )
+        ),
+
+        ROW(
+            "Check", "Over-budget department months",
+            "Expected", 179,
+            "Actual", [Over-Budget Department Months]
+        ),
+
+        ROW(
+            "Check", "Safe budget variance",
+            "Expected", 7534989.88,
+            "Actual", [Safe Budget Variance]
+        ),
+
+        ROW(
+            "Check", "Safe budget utilization %",
+            "Expected", 100.60,
+            "Actual",
+                ROUND(
+                    [Safe Budget Utilization] * 100,
+                    2
+                )
+        ),
+
+        ROW(
+            "Check", "Paid beyond SLA",
+            "Expected", 45076,
+            "Actual", [Paid Beyond SLA]
+        ),
+
+        ROW(
+            "Check", "SLA breach rate %",
+            "Expected", 9.66,
+            "Actual",
+                ROUND([SLA Breach Rate] * 100, 2)
+        ),
+
+        ROW(
+            "Check", "Average approval days",
+            "Expected", 8.81,
+            "Actual",
+                ROUND([Average Approval Days], 2)
+        ),
+
+        ROW(
+            "Check", "SLA count reconciliation",
+            "Expected", 0,
+            "Actual",
+                [Paid Reimbursements]
+                    - [Paid Within SLA]
+                    - [Paid Beyond SLA]
+        ),
+
+        ROW(
+            "Check", "Category budget protection",
+            "Expected", 1,
+            "Actual",
+                IF(
+                    ISBLANK(
+                        CALCULATE(
+                            [Safe Budget Utilization],
+                            DimCategory[category_name] = "Airfare"
+                        )
+                    ),
+                    1,
+                    0
+                )
+        ),
+
+        ROW(
+            "Check", "Financial reconciliation",
+            "Expected", 0,
+            "Actual", [Financial Reconciliation]
+        )
+
+    )
+
+RETURN
+    ADDCOLUMNS(
+        Checks,
+        "Difference",
+            ROUND([Actual] - [Expected], 2),
+        "Status",
+            IF(
+                NOT ISBLANK([Actual])
+                    && ROUND([Actual] - [Expected], 2) = 0,
+                "PASS",
+                "FAIL"
+            )
+    )

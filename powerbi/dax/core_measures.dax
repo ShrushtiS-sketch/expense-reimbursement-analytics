@@ -1,0 +1,121 @@
+Total Claims =
+COUNTROWS(FactExpense)
+
+
+Approved Claims =
+CALCULATE(
+    [Total Claims],
+    FactExpense[claim_status] = "Approved"
+)
+
+
+Rejected Claims =
+CALCULATE(
+    [Total Claims],
+    FactExpense[claim_status] = "Rejected"
+)
+
+
+Pending Claims =
+CALCULATE(
+    [Total Claims],
+    FactExpense[claim_status] = "Pending"
+)
+
+
+Approval Rate =
+DIVIDE(
+    [Approved Claims],
+    [Total Claims]
+)
+
+
+Total Claimed =
+SUM(FactExpense[claimed_amount])
+
+
+Total Approved =
+SUM(FactExpense[approved_amount])
+
+
+Total Paid =
+SUM(FactExpense[paid_amount])
+
+
+Outstanding Amount =
+SUM(FactExpense[outstanding_amount])
+
+
+Financial Reconciliation =
+ROUND(
+    [Total Approved]
+        - [Total Paid]
+        - [Outstanding Amount],
+    2
+)
+
+
+Paid Reimbursements =
+CALCULATE(
+    [Total Claims],
+    FactExpense[reimbursement_status] = "Paid"
+)
+
+
+Awaiting Payment =
+CALCULATE(
+    [Total Claims],
+    FactExpense[reimbursement_status] = "Awaiting Payment"
+)
+
+
+Average Paid Turnaround =
+CALCULATE(
+    AVERAGE(FactExpense[paid_turnaround_days]),
+    FactExpense[reimbursement_status] = "Paid"
+)
+
+
+Paid Within SLA =
+CALCULATE(
+    [Total Claims],
+    FactExpense[reimbursement_status] = "Paid",
+    NOT(ISBLANK(FactExpense[paid_turnaround_days])),
+    FactExpense[paid_turnaround_days] <= 30
+)
+
+
+SLA Compliance Rate =
+DIVIDE(
+    [Paid Within SLA],
+    [Paid Reimbursements]
+)
+
+
+Policy Violations =
+CALCULATE(
+    [Total Claims],
+    FactExpense[policy_violation] = TRUE()
+)
+
+
+Policy Violation Rate =
+DIVIDE(
+    [Policy Violations],
+    [Total Claims]
+)
+
+
+Total Budget =
+SUM(FactBudget[budget_amount])
+
+
+Budget Variance =
+[Total Approved] - [Total Budget]
+
+
+Budget Utilization =
+DIVIDE(
+    [Total Approved],
+    [Total Budget]
+)

@@ -1,0 +1,15 @@
+Risk Rule Matches =
+COUNTROWS(FactRiskCandidates)
+
+
+
+Suspicious Candidate Claims =
+DISTINCTCOUNT(
+    FactRiskCandidates[claim_id]
+)
+
+Suspicious Candidate Rate =
+DIVIDE(
+    COALESCE([Suspicious Candidate Claims], 0),
+    [Total Claims]
+)

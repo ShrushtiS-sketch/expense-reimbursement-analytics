@@ -1,0 +1,663 @@
+Approved Claims =
+CALCULATE(
+    [Total Claims],
+    KEEPFILTERS(
+        FactExpense[claim_status] = "Approved"
+    )
+)
+
+Rejected Claims =
+CALCULATE(
+    [Total Claims],
+    KEEPFILTERS(
+        FactExpense[claim_status] = "Rejected"
+    )
+)
+
+Pending Claims =
+CALCULATE(
+    [Total Claims],
+    KEEPFILTERS(
+        FactExpense[claim_status] = "Pending"
+    )
+)
+
+Awaiting Payment =
+CALCULATE(
+    [Total Claims],
+    KEEPFILTERS(
+        FactExpense[reimbursement_status] = "Awaiting Payment"
+    )
+)
+
+Paid Reimbursements =
+CALCULATE(
+    [Total Claims],
+    KEEPFILTERS(
+        FactExpense[reimbursement_status] = "Paid"
+    )
+)
+
+Average Paid Turnaround =
+CALCULATE(
+    AVERAGE(FactExpense[paid_turnaround_days]),
+    KEEPFILTERS(
+        FactExpense[reimbursement_status] = "Paid"
+    )
+)
+
+Paid Within SLA =
+CALCULATE(
+    [Total Claims],
+    KEEPFILTERS(
+        FactExpense[reimbursement_status] = "Paid"
+    ),
+    KEEPFILTERS(
+        NOT ISBLANK(FactExpense[paid_turnaround_days])
+    ),
+    KEEPFILTERS(
+        FactExpense[paid_turnaround_days] <= 30
+    )
+)
+
+--Financial DAX measures
+
+Average Claim Amount =
+DIVIDE(
+    [Total Claimed],
+    [Total Claims]
+)
+
+Average Approved Reimbursement =
+DIVIDE(
+    [Total Approved],
+    [Approved Claims]
+)
+
+Rejection Rate =
+DIVIDE(
+    [Rejected Claims],
+    [Total Claims]
+)
+
+Reimbursement Payment Rate =
+DIVIDE(
+    [Total Paid],
+    [Total Approved]
+)
+
+--Percentage contribution analysis
+
+Department Expense Share =
+DIVIDE(
+    [Total Claimed],
+    CALCULATE(
+        [Total Claimed],
+        REMOVEFILTERS(DimDepartment)
+    )
+)
+
+--Dynamic ranking analysis
+
+Department Expense Rank =
+IF(
+    ISINSCOPE(DimDepartment[department_name])
+        && NOT ISBLANK([Total Claimed]),
+    RANKX(
+        ALLSELECTED(DimDepartment[department_name]),
+        [Total Claimed],
+        ,
+        DESC,
+        DENSE
+    )
+)
+
+Category Expense Rank =
+IF(
+    ISINSCOPE(DimCategory[category_name])
+        && NOT ISBLANK([Total Claimed]),
+    RANKX(
+        ALLSELECTED(DimCategory[category_name]),
+        [Total Claimed],
+        ,
+        DESC,
+        DENSE
+    )
+)
+
+--Pareto analysis
+Department Cumulative Expense Share =
+VAR CurrentSpend =
+    [Total Claimed]
+
+VAR DepartmentSpending =
+    ADDCOLUMNS(
+        ALLSELECTED(DimDepartment[department_name]),
+        "@Spend", [Total Claimed]
+    )
+
+VAR CumulativeSpend =
+    SUMX(
+        FILTER(
+            DepartmentSpending,
+            [@Spend] >= CurrentSpend
+        ),
+        [@Spend]
+    )
+
+VAR SelectedSpend =
+    SUMX(
+        DepartmentSpending,
+        [@Spend]
+    )
+
+RETURN
+    IF(
+        ISINSCOPE(DimDepartment[department_name])
+            && NOT ISBLANK(CurrentSpend),
+        DIVIDE(
+            CumulativeSpend,
+            SelectedSpend
+        )
+    )
+
+    --
+--Vendor concentration analysis
+
+Top 10 Vendor Expense Share =
+VAR VendorSpending =
+    ADDCOLUMNS(
+        FILTER(
+            ALLSELECTED(DimVendor),
+            NOT ISBLANK(DimVendor[vendor_id])
+        ),
+        "@Spend", [Total Claimed]
+    )
+
+VAR TopVendors =
+    TOPN(
+        10,
+        VendorSpending,
+        [@Spend], DESC,
+        DimVendor[vendor_key], ASC
+    )
+
+VAR TopVendorSpend =
+    SUMX(
+        TopVendors,
+        [@Spend]
+    )
+
+VAR KnownVendorSpend =
+    SUMX(
+        VendorSpending,
+        [@Spend]
+    )
+
+RETURN
+    DIVIDE(
+        TopVendorSpend,
+        KnownVendorSpend
+    )
+
+
+Average Monthly Expense =
+AVERAGEX(
+    VALUES(DimDate[month_start]),
+    COALESCE([Total Claimed], 0)
+)
+
+
+
+Previous Month Expense =
+VAR CurrentMonth =
+    SELECTEDVALUE(DimDate[month_start])
+
+VAR PreviousMonthStart =
+    EDATE(CurrentMonth, -1)
+
+VAR PreviousMonthEnd =
+    EOMONTH(CurrentMonth, -1)
+
+RETURN
+    IF(
+        NOT ISBLANK(CurrentMonth),
+        CALCULATE(
+            [Total Claimed],
+            REMOVEFILTERS(DimDate),
+            DimDate[calendar_date] >= PreviousMonthStart,
+            DimDate[calendar_date] <= PreviousMonthEnd
+        )
+    )
+
+
+
+
+
+MoM Growth =
+VAR PreviousExpense =
+    [Previous Month Expense]
+
+RETURN
+    IF(
+        NOT ISBLANK([Total Claimed]),
+        DIVIDE(
+            [Total Claimed] - PreviousExpense,
+            PreviousExpense
+        )
+    )
+
+
+Previous Year Expense =
+VAR FirstDate =
+    MIN(DimDate[calendar_date])
+
+VAR LastDate =
+    MAX(DimDate[calendar_date])
+
+VAR IsCompletePeriod =
+    DAY(FirstDate) = 1
+        && LastDate = EOMONTH(LastDate, 0)
+        && COUNTROWS(DimDate)
+            = DATEDIFF(FirstDate, LastDate, DAY) + 1
+
+VAR PreviousStart =
+    EDATE(FirstDate, -12)
+
+VAR PreviousEnd =
+    EOMONTH(LastDate, -12)
+
+RETURN
+    IF(
+        IsCompletePeriod,
+        CALCULATE(
+            [Total Claimed],
+            REMOVEFILTERS(DimDate),
+            DimDate[calendar_date] >= PreviousStart,
+            DimDate[calendar_date] <= PreviousEnd
+        )
+    )
+
+
+
+
+
+YoY Growth =
+VAR PreviousExpense =
+    [Previous Year Expense]
+
+RETURN
+    IF(
+        NOT ISBLANK([Total Claimed]),
+        DIVIDE(
+            [Total Claimed] - PreviousExpense,
+            PreviousExpense
+        )
+    )
+
+-- mtd ytd qtd
+
+MTD Claimed Expense =
+VAR EndDate =
+    MAX(DimDate[calendar_date])
+
+VAR StartDate =
+    DATE(
+        YEAR(EndDate),
+        MONTH(EndDate),
+        1
+    )
+
+RETURN
+    CALCULATE(
+        [Total Claimed],
+        REMOVEFILTERS(DimDate),
+        DimDate[calendar_date] >= StartDate,
+        DimDate[calendar_date] <= EndDate
+    )
+
+-----    
+
+    QTD Claimed Expense =
+VAR EndDate =
+    MAX(DimDate[calendar_date])
+
+VAR QuarterStartMonth =
+    1 + 3 * INT((MONTH(EndDate) - 1) / 3)
+
+VAR StartDate =
+    DATE(
+        YEAR(EndDate),
+        QuarterStartMonth,
+        1
+    )
+
+RETURN
+    CALCULATE(
+        [Total Claimed],
+        REMOVEFILTERS(DimDate),
+        DimDate[calendar_date] >= StartDate,
+        DimDate[calendar_date] <= EndDate
+    )
+
+--
+
+
+YTD Claimed Expense =
+VAR EndDate =
+    MAX(DimDate[calendar_date])
+
+VAR StartDate =
+    DATE(
+        YEAR(EndDate),
+        1,
+        1
+    )
+
+RETURN
+    CALCULATE(
+        [Total Claimed],
+        REMOVEFILTERS(DimDate),
+        DimDate[calendar_date] >= StartDate,
+        DimDate[calendar_date] <= EndDate
+    )
+
+
+
+-----------
+--Running totals and rolling averages
+Running Total Expense =
+VAR CurrentDate =
+    MAX(DimDate[calendar_date])
+
+RETURN
+    CALCULATE(
+        [Total Claimed],
+        FILTER(
+            ALLSELECTED(DimDate),
+            DimDate[calendar_date] <= CurrentDate
+        )
+    )
+
+
+
+---------
+Rolling 3 Month Average Expense =
+VAR CurrentMonth =
+    SELECTEDVALUE(DimDate[month_start])
+
+VAR EndDate =
+    EOMONTH(CurrentMonth, 0)
+
+VAR StartDate =
+    EOMONTH(CurrentMonth, -3) + 1
+
+VAR ThreeMonthExpense =
+    CALCULATE(
+        [Total Claimed],
+        REMOVEFILTERS(DimDate),
+        DimDate[calendar_date] >= StartDate,
+        DimDate[calendar_date] <= EndDate
+    )
+
+RETURN
+    IF(
+        NOT ISBLANK(CurrentMonth)
+            && StartDate >= DATE(2023, 1, 1)
+            && EndDate <= DATE(2025, 12, 31),
+        DIVIDE(ThreeMonthExpense, 3)
+    )
+
+
+
+---Budget scope valid
+Budget Scope Valid =
+NOT(
+    ISFILTERED(DimEmployee)
+        || ISFILTERED(DimCategory)
+        || ISFILTERED(DimVendor)
+        || ISFILTERED(FactExpense)
+        || ISFILTERED(FactBudget)
+        || ISFILTERED(DimDate[calendar_date])
+        || ISFILTERED(DimDate[date_key])
+        || ISFILTERED(DimDate[day_name])
+        || ISFILTERED(DimDate[is_weekend])
+        || ISFILTERED(DimDate[is_holiday])
+        || ISFILTERED(DimDate[is_holiday_india])
+        || ISFILTERED(DimDate[is_holiday_singapore])
+        || ISFILTERED(DimDate[is_holiday_united_kingdom])
+        || ISFILTERED(DimDate[is_holiday_united_arab_emirates])
+)
+
+
+-------
+Safe Total Budget =
+IF(
+    [Budget Scope Valid],
+    [Total Budget]
+)
+
+
+Safe Budget Utilization =
+IF(
+    [Budget Scope Valid],
+    DIVIDE(
+        [Total Approved],
+        [Total Budget]
+    )
+)
+
+
+
+Safe Budget Variance =
+IF(
+    [Budget Scope Valid],
+    [Total Approved] - [Total Budget]
+)
+
+
+
+Over-Budget Department Months =
+VAR DepartmentMonths =
+    SUMMARIZE(
+        FactBudget,
+        DimDepartment[department_key],
+        DimDate[month_start]
+    )
+
+RETURN
+    IF(
+        [Budget Scope Valid],
+        SUMX(
+            DepartmentMonths,
+            VAR ApprovedSpend =
+                CALCULATE([Total Approved])
+
+            VAR PlannedBudget =
+                CALCULATE([Total Budget])
+
+            RETURN
+                IF(
+                    ApprovedSpend > PlannedBudget,
+                    1,
+                    0
+                )
+        )
+    )
+
+
+
+----------------
+Gross Budget Overspend =
+VAR DepartmentMonths =
+    SUMMARIZE(
+        FactBudget,
+        DimDepartment[department_key],
+        DimDate[month_start]
+    )
+
+RETURN
+    IF(
+        [Budget Scope Valid],
+        SUMX(
+            DepartmentMonths,
+            VAR ApprovedSpend =
+                CALCULATE([Total Approved])
+
+            VAR PlannedBudget =
+                CALCULATE([Total Budget])
+
+            RETURN
+                MAX(
+                    0,
+                    ApprovedSpend - PlannedBudget
+                )
+        )
+    )
+
+
+--------------
+Gross Budget Overspend =
+VAR DepartmentMonths =
+    SUMMARIZE(
+        FactBudget,
+        DimDepartment[department_key],
+        DimDate[month_start]
+    )
+
+RETURN
+    IF(
+        [Budget Scope Valid],
+        SUMX(
+            DepartmentMonths,
+            VAR ApprovedSpend =
+                CALCULATE([Total Approved])
+
+            VAR PlannedBudget =
+                CALCULATE([Total Budget])
+
+            RETURN
+                MAX(
+                    0,
+                    ApprovedSpend - PlannedBudget
+                )
+        )
+    )
+
+
+---
+Average Approval Days =
+CALCULATE(
+    AVERAGE(FactExpense[approval_days]),
+    KEEPFILTERS(
+        FactExpense[claim_status] = "Approved"
+    )
+)
+
+
+
+
+---------------
+--Reimbursement SLA analysis
+Paid Beyond SLA =
+CALCULATE(
+    [Total Claims],
+    KEEPFILTERS(
+        FactExpense[reimbursement_status] = "Paid"
+    ),
+    KEEPFILTERS(
+        FactExpense[paid_turnaround_days] > 30
+    )
+)
+
+
+
+
+SLA Breach Rate =
+DIVIDE(
+    [Paid Beyond SLA],
+    [Paid Reimbursements]
+)
+
+
+Average Approval Days =
+CALCULATE(
+    AVERAGE(FactExpense[approval_days]),
+    KEEPFILTERS(
+        FactExpense[claim_status] = "Approved"
+    )
+)
+
+
+Outstanding reimbursement aging
+
+Average Outstanding Age =
+VAR CutoffDate =
+    DATE(2026, 3, 31)
+
+RETURN
+    AVERAGEX(
+        FILTER(
+            FactExpense,
+            FactExpense[reimbursement_status]
+                = "Awaiting Payment"
+                && NOT ISBLANK(
+                    FactExpense[approval_date]
+                )
+                && FactExpense[approval_date]
+                    <= CutoffDate
+        ),
+        DATEDIFF(
+            FactExpense[approval_date],
+            CutoffDate,
+            DAY
+        )
+    )
+
+
+
+    ---------
+
+    Outstanding Over 30 Days =
+VAR CutoffDate =
+    DATE(2026, 3, 31)
+
+RETURN
+    CALCULATE(
+        [Outstanding Amount],
+        KEEPFILTERS(
+            FactExpense[reimbursement_status]
+                = "Awaiting Payment"
+        ),
+        KEEPFILTERS(
+            NOT ISBLANK(FactExpense[approval_date])
+        ),
+        KEEPFILTERS(
+            FactExpense[approval_date]
+                < CutoffDate - 30
+        )
+    )
+
+    -------
+Outstanding Over 60 Days =
+VAR CutoffDate =
+    DATE(2026, 3, 31)
+
+RETURN
+    CALCULATE(
+        [Outstanding Amount],
+        KEEPFILTERS(
+            FactExpense[reimbursement_status]
+                = "Awaiting Payment"
+        ),
+        KEEPFILTERS(
+            NOT ISBLANK(FactExpense[approval_date])
+        ),
+        KEEPFILTERS(
+            FactExpense[approval_date]
+                < CutoffDate - 60
+        )
+    )
+
+    
+
