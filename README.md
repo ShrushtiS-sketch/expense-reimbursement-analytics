@@ -494,3 +494,29 @@ Shrushti Surwade
 Disclaimer
 This project uses entirely synthetic data for educational, analytical and portfolio purposes.
 Northwind Global is a fictional organization. Business findings represent simulated scenarios, and suspicious expense patterns are analytical investigation candidates rather than evidence of fraud.
+
+## Excel Financial Reporting
+
+Developed a refreshable Excel financial reporting
+solution connected to the SQL Server Gold warehouse.
+
+The workbook uses summarized reporting views
+to minimize memory consumption while preserving
+financial control totals.
+
+### Key Features
+
+- SQL Server and Power Query integration.
+- Dynamic financial KPI calculations.
+- SUMIFS, COUNTIFS and XLOOKUP.
+- PivotTables and PivotCharts.
+- Interactive slicers and dropdown filters.
+- Departmental budget variance reporting.
+- Reimbursement aging analysis.
+- Conditional formatting.
+- Excel-to-SQL financial reconciliation.
+
+The reporting solution imports 374 summarized
+records instead of the full 500,000-claim dataset.
+
+| Excel reporting | Completed |
