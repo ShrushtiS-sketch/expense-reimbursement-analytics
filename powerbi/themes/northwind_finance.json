@@ -1,0 +1,19 @@
+{
+  "name": "Northwind Global Finance",
+  "dataColors": [
+    "#42C6B0",
+    "#60A5FA",
+    "#F0BC65",
+    "#A78BFA",
+    "#EF7070",
+    "#22A6B3",
+    "#94A3B8",
+    "#E879F9"
+  ],
+  "background": "#102632",
+  "foreground": "#F8FAFC",
+  "tableAccent": "#42C6B0",
+  "good": "#42C6B0",
+  "neutral": "#F0BC65",
+  "bad": "#EF7070"
+}
