@@ -774,7 +774,7 @@ budget performance.
 
 ### Power BI Report File
 
-[Expense Analytics Report](powerbi/expense_analytics.pbix)
+[Expense Analytics Report](powerbi/expense_analytics_dashboard.pbix)
 
 The DirectQuery report requires access to a compatible
 SQL Server database for interactive analysis.
